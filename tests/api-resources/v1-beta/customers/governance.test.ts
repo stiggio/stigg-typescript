@@ -36,6 +36,7 @@ describe('resource governance', () => {
           limit: 1,
           minUtilization: 0,
           order: 'asc',
+          resourceId: 'resourceId',
           scope: 'all',
           sortBy: 'utilization',
           'X-ACCOUNT-ID': 'X-ACCOUNT-ID',

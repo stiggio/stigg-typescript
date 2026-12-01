@@ -84,8 +84,9 @@ export class Entitlements extends APIResource {
     params: EntitlementUpsertParams,
     options?: RequestOptions,
   ): APIPromise<EntitlementUpsertResponse> {
-    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
+    const { resourceId, 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
     return this._client.put(path`/api/v1/customers/${id}/entities/entitlements`, {
+      query: { resourceId },
       body,
       ...options,
       headers: buildHeaders([
@@ -263,6 +264,12 @@ export interface EntitlementListParams extends MyCursorIDPageParams {
   featureId?: string;
 
   /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
+
+  /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer
    * token); falls back to the user's first membership. Ignored for API-key auth.
    */
@@ -281,6 +288,12 @@ export interface EntitlementUpsertParams {
    * Body param: Entity entitlements to upsert (1–100 per request)
    */
   entityEntitlements: Array<EntitlementUpsertParams.EntityEntitlement>;
+
+  /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
 
   /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer

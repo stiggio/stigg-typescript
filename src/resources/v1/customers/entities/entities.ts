@@ -35,8 +35,9 @@ export class Entities extends APIResource {
     params: EntityRetrieveParams,
     options?: RequestOptions,
   ): APIPromise<EntityRetrieveResponse> {
-    const { id, 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID } = params;
+    const { id, 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...query } = params;
     return this._client.get(path`/api/v1/customers/${id}/entities/${entityID}`, {
+      query,
       ...options,
       headers: buildHeaders([
         {
@@ -101,8 +102,9 @@ export class Entities extends APIResource {
     params: EntityArchiveParams,
     options?: RequestOptions,
   ): APIPromise<EntityArchiveResponse> {
-    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
+    const { resourceId, 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
     return this._client.post(path`/api/v1/customers/${id}/entities/archive`, {
+      query: { resourceId },
       body,
       ...options,
       headers: buildHeaders([
@@ -144,8 +146,9 @@ export class Entities extends APIResource {
    * ```
    */
   upsert(id: string, params: EntityUpsertParams, options?: RequestOptions): APIPromise<EntityUpsertResponse> {
-    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
+    const { resourceId, 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
     return this._client.put(path`/api/v1/customers/${id}/entities`, {
+      query: { resourceId },
       body,
       ...options,
       headers: buildHeaders([
@@ -334,6 +337,12 @@ export interface EntityRetrieveParams {
   id: string;
 
   /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
+
+  /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer
    * token); falls back to the user's first membership. Ignored for API-key auth.
    */
@@ -360,6 +369,12 @@ export interface EntityListParams extends MyCursorIDPageParams {
   includeArchived?: 'true' | 'false';
 
   /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
+
+  /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer
    * token); falls back to the user's first membership. Ignored for API-key auth.
    */
@@ -380,6 +395,12 @@ export interface EntityArchiveParams {
   ids: Array<string>;
 
   /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
+
+  /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer
    * token); falls back to the user's first membership. Ignored for API-key auth.
    */
@@ -398,6 +419,12 @@ export interface EntityUpsertParams {
    * Body param: List of entities to create or update (1-100 entries)
    */
   entities: Array<EntityUpsertParams.Entity>;
+
+  /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
 
   /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer

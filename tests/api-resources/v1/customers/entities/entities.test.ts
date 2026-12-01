@@ -24,6 +24,7 @@ describe('resource entities', () => {
   test.skip('retrieve: required and optional params', async () => {
     const response = await client.v1.customers.entities.retrieve('x', {
       id: 'id',
+      resourceId: 'resourceId',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });
@@ -53,6 +54,7 @@ describe('resource entities', () => {
           entityTypeId: 'entityTypeId',
           includeArchived: 'true',
           limit: 1,
+          resourceId: 'resourceId',
           'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
           'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
         },
@@ -79,6 +81,7 @@ describe('resource entities', () => {
   test.skip('archive: required and optional params', async () => {
     const response = await client.v1.customers.entities.archive('id', {
       ids: ['user-7f3a0c1d', 'user-c4d1b2e9'],
+      resourceId: 'resourceId',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });
@@ -115,6 +118,7 @@ describe('resource entities', () => {
           metadata: { email: 'john@acme.com' },
         },
       ],
+      resourceId: 'resourceId',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });

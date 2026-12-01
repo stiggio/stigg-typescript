@@ -33,6 +33,7 @@ describe('resource entitlements', () => {
           entityId: 'entityId',
           featureId: 'featureId',
           limit: 1,
+          resourceId: 'resourceId',
           'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
           'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
         },
@@ -80,6 +81,7 @@ describe('resource entitlements', () => {
           usageLimit: 2000,
         },
       ],
+      resourceId: 'resourceId',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });

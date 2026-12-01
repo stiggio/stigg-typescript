@@ -182,6 +182,12 @@ export interface GovernanceListParams extends MyCursorIDPageParams {
   order?: 'asc' | 'desc';
 
   /**
+   * Query param: The customer's resource (subscription) whose own governance tree to
+   * use. Omit to use the customer's tree.
+   */
+  resourceId?: string;
+
+  /**
    * Query param: Filter by configuration scope: `all` (default), `nodeWide` (`[]`
    * only), or `scoped` (non-empty only).
    */
