@@ -55,6 +55,7 @@ describe('resource grants', () => {
       paymentCollectionMethod: 'CHARGE',
       priority: 0,
       resourceId: 'resourceId',
+      'Idempotency-Key': 'Idempotency-Key',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });
@@ -110,7 +111,11 @@ describe('resource grants', () => {
     await expect(
       client.v1.credits.grants.void(
         'x',
-        { 'X-ACCOUNT-ID': 'X-ACCOUNT-ID', 'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID' },
+        {
+          'Idempotency-Key': 'Idempotency-Key',
+          'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
+          'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Stigg.NotFoundError);
