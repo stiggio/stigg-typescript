@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.1.0-beta.70](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.69...v0.1.0-beta.70) (2026-12-03)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([d90febf](https://github.com/stiggio/stigg-typescript/commit/d90febfda5a15c1f5874a86166e12b5cf200df15))
+* sync OpenAPI spec from stigg-api ([5e30340](https://github.com/stiggio/stigg-typescript/commit/5e30340f34e34ade3440dacffa3814fe0088a09a))
+* sync OpenAPI spec from stigg-api ([807e667](https://github.com/stiggio/stigg-typescript/commit/807e66770160c0be00b2d6c2a5ce02ff5d1987f1))
+* sync OpenAPI spec from stigg-api ([66dffa9](https://github.com/stiggio/stigg-typescript/commit/66dffa9741779919f8cd0802ec2f4220af844cd1))
+* sync OpenAPI spec from stigg-api ([cf2fd7d](https://github.com/stiggio/stigg-typescript/commit/cf2fd7d9ba3889da32aba3e555d9bfddd23f25f7))
+* sync OpenAPI spec from stigg-api ([2585230](https://github.com/stiggio/stigg-typescript/commit/25852304e824923655cba49e9587c51f1c80b01c))
+* sync OpenAPI spec from stigg-api ([99bfa1f](https://github.com/stiggio/stigg-typescript/commit/99bfa1fc7ef1c7d34a30784141067cd92c84f154))
+* sync OpenAPI spec from stigg-api ([d045fc7](https://github.com/stiggio/stigg-typescript/commit/d045fc7d67e534a05fe34cd95c0317417904daf0))
+* sync OpenAPI spec from stigg-api ([8d1e440](https://github.com/stiggio/stigg-typescript/commit/8d1e4400c35ec4500087625c73acbcb0cd7881e6))
+* sync OpenAPI spec from stigg-api ([2a7efc0](https://github.com/stiggio/stigg-typescript/commit/2a7efc0c51550ddfb7804d729e02f6914c309fcd))
+* sync OpenAPI spec from stigg-api ([d833fac](https://github.com/stiggio/stigg-typescript/commit/d833fac3b1e01cbb48f5d39c7926a8e35a559fc0))
+* sync OpenAPI spec from stigg-api ([3d7b3e2](https://github.com/stiggio/stigg-typescript/commit/3d7b3e289abd91efa381173236f260e756214744))
+* sync OpenAPI spec from stigg-api ([2a14c75](https://github.com/stiggio/stigg-typescript/commit/2a14c756db5200bb396c45329bce1ba0746fe262))
+* sync OpenAPI spec from stigg-api ([ac3d125](https://github.com/stiggio/stigg-typescript/commit/ac3d1254eed79a8bb0cbec5682264470283e3f1b))
+* sync OpenAPI spec from stigg-api ([0fd8b65](https://github.com/stiggio/stigg-typescript/commit/0fd8b6502a99356dcc54e97b1531714c64727f57))
+
 ## [0.1.0-beta.69](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.68...v0.1.0-beta.69) (2026-11-25)
 
 
