@@ -14,7 +14,6 @@ describe('resource consumption', () => {
       amount: 1,
       currencyId: 'currencyId',
       customerId: 'customerId',
-      idempotencyKey: 'x',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -31,10 +30,11 @@ describe('resource consumption', () => {
       amount: 1,
       currencyId: 'currencyId',
       customerId: 'customerId',
-      idempotencyKey: 'x',
       createdAt: '2019-12-27T18:11:19.117Z',
       dimensions: { foo: 'string' },
+      idempotencyKey: 'x',
       resourceId: 'resourceId',
+      'Idempotency-Key': 'Idempotency-Key',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });
