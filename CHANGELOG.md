@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.0-beta.71](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.70...v0.1.0-beta.71) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([9b56d02](https://github.com/stiggio/stigg-typescript/commit/9b56d023edca3ab44f9ac762a0d6f2054c19c169))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([18ef801](https://github.com/stiggio/stigg-typescript/commit/18ef80155b5229fe06c7e9a5ab359a2021145ca2))
+* sync OpenAPI spec from stigg-api ([9618f97](https://github.com/stiggio/stigg-typescript/commit/9618f97ee2b7b068d04f15e8ce76b64a734c8110))
+* sync OpenAPI spec from stigg-api ([7f44cf6](https://github.com/stiggio/stigg-typescript/commit/7f44cf66d5b08f501a875a09f4d78307a57d0d65))
+* sync OpenAPI spec from stigg-api ([02d19c0](https://github.com/stiggio/stigg-typescript/commit/02d19c093b458f20bb9504367bccbe0bd0c82ae5))
+* sync OpenAPI spec from stigg-api ([905f571](https://github.com/stiggio/stigg-typescript/commit/905f571c0cb0e6b1093ac11c6797dd9c92c67d31))
+* sync OpenAPI spec from stigg-api ([3d0fea1](https://github.com/stiggio/stigg-typescript/commit/3d0fea1f855bb7cbf04daba8f1281a6f878c188a))
+* sync OpenAPI spec from stigg-api ([0486405](https://github.com/stiggio/stigg-typescript/commit/04864052f2c5a2eb9ec49b8b89f7b78de90e193c))
+* sync OpenAPI spec from stigg-api ([fe40f9a](https://github.com/stiggio/stigg-typescript/commit/fe40f9a0065978717e6d29414812da97bf5ba426))
+* sync OpenAPI spec from stigg-api ([656bc77](https://github.com/stiggio/stigg-typescript/commit/656bc7757a6b08277d978b528f7a18260bb65a56))
+* sync OpenAPI spec from stigg-api ([044eb15](https://github.com/stiggio/stigg-typescript/commit/044eb1558c57c9e5c7897bf75d35ed97558e2470))
+* sync OpenAPI spec from stigg-api ([1ef6162](https://github.com/stiggio/stigg-typescript/commit/1ef6162ac9a94e3045c84fd7d4ee0773555ebd6f))
+
 ## [0.1.0-beta.70](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.69...v0.1.0-beta.70) (2026-12-03)
 
 
