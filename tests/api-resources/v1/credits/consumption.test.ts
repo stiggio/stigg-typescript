@@ -34,7 +34,6 @@ describe('resource consumption', () => {
       dimensions: { foo: 'string' },
       idempotencyKey: 'x',
       resourceId: 'resourceId',
-      'Idempotency-Key': 'Idempotency-Key',
       'X-ACCOUNT-ID': 'X-ACCOUNT-ID',
       'X-ENVIRONMENT-ID': 'X-ENVIRONMENT-ID',
     });

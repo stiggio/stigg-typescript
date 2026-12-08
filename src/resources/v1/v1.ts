@@ -189,6 +189,7 @@ import {
 } from './subscriptions/subscriptions';
 
 export class V1 extends APIResource {
+  plans: PlansAPI.Plans = new PlansAPI.Plans(this._client);
   customers: CustomersAPI.Customers = new CustomersAPI.Customers(this._client);
   subscriptions: SubscriptionsAPI.Subscriptions = new SubscriptionsAPI.Subscriptions(this._client);
   coupons: CouponsAPI.Coupons = new CouponsAPI.Coupons(this._client);
@@ -196,13 +197,13 @@ export class V1 extends APIResource {
   credits: CreditsAPI.Credits = new CreditsAPI.Credits(this._client);
   features: FeaturesAPI.Features = new FeaturesAPI.Features(this._client);
   addons: AddonsAPI.Addons = new AddonsAPI.Addons(this._client);
-  plans: PlansAPI.Plans = new PlansAPI.Plans(this._client);
   usage: UsageAPI.Usage = new UsageAPI.Usage(this._client);
   products: ProductsAPI.Products = new ProductsAPI.Products(this._client);
   contracts: ContractsAPI.Contracts = new ContractsAPI.Contracts(this._client);
   entityTypes: EntityTypesAPI.EntityTypes = new EntityTypesAPI.EntityTypes(this._client);
 }
 
+V1.Plans = Plans;
 V1.Customers = Customers;
 V1.Subscriptions = Subscriptions;
 V1.Coupons = Coupons;
@@ -210,13 +211,35 @@ V1.Events = Events;
 V1.Credits = Credits;
 V1.Features = Features;
 V1.Addons = Addons;
-V1.Plans = Plans;
 V1.Usage = Usage;
 V1.Products = Products;
 V1.Contracts = Contracts;
 V1.EntityTypes = EntityTypes;
 
 export declare namespace V1 {
+  export {
+    Plans as Plans,
+    type Plan as Plan,
+    type PlanListResponse as PlanListResponse,
+    type PlanListChargesResponse as PlanListChargesResponse,
+    type PlanListOverageChargesResponse as PlanListOverageChargesResponse,
+    type PlanPublishResponse as PlanPublishResponse,
+    type PlanRemoveDraftResponse as PlanRemoveDraftResponse,
+    type PlanListResponsesMyCursorIDPage as PlanListResponsesMyCursorIDPage,
+    type PlanListChargesResponsesMyCursorIDPage as PlanListChargesResponsesMyCursorIDPage,
+    type PlanListOverageChargesResponsesMyCursorIDPage as PlanListOverageChargesResponsesMyCursorIDPage,
+    type PlanCreateParams as PlanCreateParams,
+    type PlanRetrieveParams as PlanRetrieveParams,
+    type PlanUpdateParams as PlanUpdateParams,
+    type PlanListParams as PlanListParams,
+    type PlanArchiveParams as PlanArchiveParams,
+    type PlanCreateDraftParams as PlanCreateDraftParams,
+    type PlanListChargesParams as PlanListChargesParams,
+    type PlanListOverageChargesParams as PlanListOverageChargesParams,
+    type PlanPublishParams as PlanPublishParams,
+    type PlanRemoveDraftParams as PlanRemoveDraftParams,
+  };
+
   export {
     Customers as Customers,
     type CustomerIntegrationResponse as CustomerIntegrationResponse,
@@ -327,29 +350,6 @@ export declare namespace V1 {
     type AddonListChargesParams as AddonListChargesParams,
     type AddonPublishParams as AddonPublishParams,
     type AddonRemoveDraftParams as AddonRemoveDraftParams,
-  };
-
-  export {
-    Plans as Plans,
-    type Plan as Plan,
-    type PlanListResponse as PlanListResponse,
-    type PlanListChargesResponse as PlanListChargesResponse,
-    type PlanListOverageChargesResponse as PlanListOverageChargesResponse,
-    type PlanPublishResponse as PlanPublishResponse,
-    type PlanRemoveDraftResponse as PlanRemoveDraftResponse,
-    type PlanListResponsesMyCursorIDPage as PlanListResponsesMyCursorIDPage,
-    type PlanListChargesResponsesMyCursorIDPage as PlanListChargesResponsesMyCursorIDPage,
-    type PlanListOverageChargesResponsesMyCursorIDPage as PlanListOverageChargesResponsesMyCursorIDPage,
-    type PlanCreateParams as PlanCreateParams,
-    type PlanRetrieveParams as PlanRetrieveParams,
-    type PlanUpdateParams as PlanUpdateParams,
-    type PlanListParams as PlanListParams,
-    type PlanArchiveParams as PlanArchiveParams,
-    type PlanCreateDraftParams as PlanCreateDraftParams,
-    type PlanListChargesParams as PlanListChargesParams,
-    type PlanListOverageChargesParams as PlanListOverageChargesParams,
-    type PlanPublishParams as PlanPublishParams,
-    type PlanRemoveDraftParams as PlanRemoveDraftParams,
   };
 
   export {

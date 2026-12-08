@@ -24,18 +24,12 @@ export class Consumption extends APIResource {
     params: ConsumptionConsumeParams,
     options?: RequestOptions,
   ): APIPromise<ConsumptionConsumeResponse> {
-    const {
-      'Idempotency-Key': headerIdempotencyKey,
-      'X-ACCOUNT-ID': xAccountID,
-      'X-ENVIRONMENT-ID': xEnvironmentID,
-      ...body
-    } = params;
+    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
     return this._client.post('/api/v1/credits/consumption', {
       body,
       ...options,
       headers: buildHeaders([
         {
-          ...(headerIdempotencyKey != null ? { 'Idempotency-Key': headerIdempotencyKey } : undefined),
           ...(xAccountID != null ? { 'X-ACCOUNT-ID': xAccountID } : undefined),
           ...(xEnvironmentID != null ? { 'X-ENVIRONMENT-ID': xEnvironmentID } : undefined),
         },
@@ -283,17 +277,6 @@ export interface ConsumptionConsumeParams {
    * Body param: Optional resource the consumption is attributed to
    */
   resourceId?: string;
-
-  /**
-   * Header param: Unique key (1 to 255 printable ASCII characters) that makes the
-   * request safe to retry. A retry with the same key returns the first response,
-   * marked with an `Idempotent-Replayed: true` header, instead of running the
-   * request again. A request that is still running, or whose outcome could not be
-   * recovered, returns 409. A key that was already used for another request
-   * returns 422. The API keeps a key for 48 hours per environment; after that, the
-   * same key runs as a new request.
-   */
-  'Idempotency-Key'?: string;
 
   /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer

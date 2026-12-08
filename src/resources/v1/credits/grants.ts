@@ -28,18 +28,12 @@ export class Grants extends APIResource {
    * ```
    */
   create(params: GrantCreateParams, options?: RequestOptions): APIPromise<CreditGrantResponse> {
-    const {
-      'Idempotency-Key': idempotencyKey,
-      'X-ACCOUNT-ID': xAccountID,
-      'X-ENVIRONMENT-ID': xEnvironmentID,
-      ...body
-    } = params;
+    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID, ...body } = params;
     return this._client.post('/api/v1/credits/grants', {
       body,
       ...options,
       headers: buildHeaders([
         {
-          ...(idempotencyKey != null ? { 'Idempotency-Key': idempotencyKey } : undefined),
           ...(xAccountID != null ? { 'X-ACCOUNT-ID': xAccountID } : undefined),
           ...(xEnvironmentID != null ? { 'X-ENVIRONMENT-ID': xEnvironmentID } : undefined),
         },
@@ -94,16 +88,11 @@ export class Grants extends APIResource {
     params: GrantVoidParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<CreditGrantResponse> {
-    const {
-      'Idempotency-Key': idempotencyKey,
-      'X-ACCOUNT-ID': xAccountID,
-      'X-ENVIRONMENT-ID': xEnvironmentID,
-    } = params ?? {};
+    const { 'X-ACCOUNT-ID': xAccountID, 'X-ENVIRONMENT-ID': xEnvironmentID } = params ?? {};
     return this._client.post(path`/api/v1/credits/grants/${id}/void`, {
       ...options,
       headers: buildHeaders([
         {
-          ...(idempotencyKey != null ? { 'Idempotency-Key': idempotencyKey } : undefined),
           ...(xAccountID != null ? { 'X-ACCOUNT-ID': xAccountID } : undefined),
           ...(xEnvironmentID != null ? { 'X-ENVIRONMENT-ID': xEnvironmentID } : undefined),
         },
@@ -726,17 +715,6 @@ export interface GrantCreateParams {
   resourceId?: string;
 
   /**
-   * Header param: Unique key (1 to 255 printable ASCII characters) that makes the
-   * request safe to retry. A retry with the same key returns the first response,
-   * marked with an `Idempotent-Replayed: true` header, instead of running the
-   * request again. A request that is still running, or whose outcome could not be
-   * recovered, returns 409. A key that was already used for another request
-   * returns 422. The API keeps a key for 48 hours per environment; after that, the
-   * same key runs as a new request.
-   */
-  'Idempotency-Key'?: string;
-
-  /**
    * Header param: Account ID — optional when authenticating with a user JWT (Bearer
    * token); falls back to the user's first membership. Ignored for API-key auth.
    */
@@ -1006,17 +984,6 @@ export namespace GrantListParams {
 }
 
 export interface GrantVoidParams {
-  /**
-   * Unique key (1 to 255 printable ASCII characters) that makes the request safe to
-   * retry. A retry with the same key returns the first response, marked with an
-   * `Idempotent-Replayed: true` header, instead of running the request again. A
-   * request that is still running, or whose outcome could not be recovered,
-   * returns 409. A key that was already used for another request returns 422. The
-   * API keeps a key for 48 hours per environment; after that, the same key runs as a
-   * new request.
-   */
-  'Idempotency-Key'?: string;
-
   /**
    * Account ID — optional when authenticating with a user JWT (Bearer token); falls
    * back to the user's first membership. Ignored for API-key auth.

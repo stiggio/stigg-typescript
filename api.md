@@ -1,5 +1,44 @@
 # V1
 
+## Plans
+
+Types:
+
+- <code><a href="./src/resources/v1/plans/plans.ts">Plan</a></code>
+- <code><a href="./src/resources/v1/plans/plans.ts">PlanListResponse</a></code>
+- <code><a href="./src/resources/v1/plans/plans.ts">PlanListChargesResponse</a></code>
+- <code><a href="./src/resources/v1/plans/plans.ts">PlanListOverageChargesResponse</a></code>
+- <code><a href="./src/resources/v1/plans/plans.ts">PlanPublishResponse</a></code>
+- <code><a href="./src/resources/v1/plans/plans.ts">PlanRemoveDraftResponse</a></code>
+
+Methods:
+
+- <code title="post /api/v1/plans">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">create</a>({ ...params }) -> Plan</code>
+- <code title="get /api/v1/plans/{id}">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">retrieve</a>(id, { ...params }) -> Plan</code>
+- <code title="patch /api/v1/plans/{id}">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">update</a>(id, { ...params }) -> Plan</code>
+- <code title="get /api/v1/plans">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">list</a>({ ...params }) -> PlanListResponsesMyCursorIDPage</code>
+- <code title="post /api/v1/plans/{id}/archive">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">archive</a>(id, { ...params }) -> Plan</code>
+- <code title="post /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">createDraft</a>(id, { ...params }) -> Plan</code>
+- <code title="get /api/v1/plans/{id}/charges">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">listCharges</a>(id, { ...params }) -> PlanListChargesResponsesMyCursorIDPage</code>
+- <code title="get /api/v1/plans/{id}/overage-charges">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">listOverageCharges</a>(id, { ...params }) -> PlanListOverageChargesResponsesMyCursorIDPage</code>
+- <code title="post /api/v1/plans/{id}/publish">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">publish</a>(id, { ...params }) -> PlanPublishResponse</code>
+- <code title="delete /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">removeDraft</a>(id, { ...params }) -> PlanRemoveDraftResponse</code>
+
+### Entitlements
+
+Types:
+
+- <code><a href="./src/resources/v1/plans/entitlements.ts">PlanEntitlement</a></code>
+- <code><a href="./src/resources/v1/plans/entitlements.ts">EntitlementCreateResponse</a></code>
+- <code><a href="./src/resources/v1/plans/entitlements.ts">EntitlementListResponse</a></code>
+
+Methods:
+
+- <code title="post /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">create</a>(planID, { ...params }) -> EntitlementCreateResponse</code>
+- <code title="patch /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">update</a>(id, { ...params }) -> PlanEntitlement</code>
+- <code title="get /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">list</a>(planID, { ...params }) -> EntitlementListResponse</code>
+- <code title="delete /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">delete</a>(id, { ...params }) -> PlanEntitlement</code>
+
 ## Customers
 
 Types:
@@ -331,45 +370,6 @@ Methods:
 - <code title="patch /api/v1/addons/{addonId}/entitlements/{id}">client.v1.addons.entitlements.<a href="./src/resources/v1/addons/entitlements.ts">update</a>(id, { ...params }) -> AddonPackageEntitlement</code>
 - <code title="get /api/v1/addons/{addonId}/entitlements">client.v1.addons.entitlements.<a href="./src/resources/v1/addons/entitlements.ts">list</a>(addonID, { ...params }) -> EntitlementListResponse</code>
 - <code title="delete /api/v1/addons/{addonId}/entitlements/{id}">client.v1.addons.entitlements.<a href="./src/resources/v1/addons/entitlements.ts">delete</a>(id, { ...params }) -> AddonPackageEntitlement</code>
-
-## Plans
-
-Types:
-
-- <code><a href="./src/resources/v1/plans/plans.ts">Plan</a></code>
-- <code><a href="./src/resources/v1/plans/plans.ts">PlanListResponse</a></code>
-- <code><a href="./src/resources/v1/plans/plans.ts">PlanListChargesResponse</a></code>
-- <code><a href="./src/resources/v1/plans/plans.ts">PlanListOverageChargesResponse</a></code>
-- <code><a href="./src/resources/v1/plans/plans.ts">PlanPublishResponse</a></code>
-- <code><a href="./src/resources/v1/plans/plans.ts">PlanRemoveDraftResponse</a></code>
-
-Methods:
-
-- <code title="post /api/v1/plans">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">create</a>({ ...params }) -> Plan</code>
-- <code title="get /api/v1/plans/{id}">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">retrieve</a>(id, { ...params }) -> Plan</code>
-- <code title="patch /api/v1/plans/{id}">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">update</a>(id, { ...params }) -> Plan</code>
-- <code title="get /api/v1/plans">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">list</a>({ ...params }) -> PlanListResponsesMyCursorIDPage</code>
-- <code title="post /api/v1/plans/{id}/archive">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">archive</a>(id, { ...params }) -> Plan</code>
-- <code title="post /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">createDraft</a>(id, { ...params }) -> Plan</code>
-- <code title="get /api/v1/plans/{id}/charges">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">listCharges</a>(id, { ...params }) -> PlanListChargesResponsesMyCursorIDPage</code>
-- <code title="get /api/v1/plans/{id}/overage-charges">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">listOverageCharges</a>(id, { ...params }) -> PlanListOverageChargesResponsesMyCursorIDPage</code>
-- <code title="post /api/v1/plans/{id}/publish">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">publish</a>(id, { ...params }) -> PlanPublishResponse</code>
-- <code title="delete /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/resources/v1/plans/plans.ts">removeDraft</a>(id, { ...params }) -> PlanRemoveDraftResponse</code>
-
-### Entitlements
-
-Types:
-
-- <code><a href="./src/resources/v1/plans/entitlements.ts">PlanEntitlement</a></code>
-- <code><a href="./src/resources/v1/plans/entitlements.ts">EntitlementCreateResponse</a></code>
-- <code><a href="./src/resources/v1/plans/entitlements.ts">EntitlementListResponse</a></code>
-
-Methods:
-
-- <code title="post /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">create</a>(planID, { ...params }) -> EntitlementCreateResponse</code>
-- <code title="patch /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">update</a>(id, { ...params }) -> PlanEntitlement</code>
-- <code title="get /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">list</a>(planID, { ...params }) -> EntitlementListResponse</code>
-- <code title="delete /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/resources/v1/plans/entitlements.ts">delete</a>(id, { ...params }) -> PlanEntitlement</code>
 
 ## Usage
 
