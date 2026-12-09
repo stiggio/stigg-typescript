@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-beta.73](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.72...v0.1.0-beta.73) (2026-12-09)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([f9500ba](https://github.com/stiggio/stigg-typescript/commit/f9500bafbb266f732d08baaae3373329d376a94b))
+* sync OpenAPI spec from stigg-api ([25b33d4](https://github.com/stiggio/stigg-typescript/commit/25b33d4b0bd55ed9dfb7673fd1e47de63e5d04ba))
+
 ## [0.1.0-beta.72](https://github.com/stiggio/stigg-typescript/compare/v0.1.0-beta.71...v0.1.0-beta.72) (2026-12-09)
 
 
